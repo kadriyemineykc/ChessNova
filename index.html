@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -146,6 +145,10 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
 .piece-black{color:#263027;text-shadow:0 1px 0 #89907d,0 2px 0 #111a13,0 4px 6px rgba(20,12,5,.65);filter:drop-shadow(0 2px 1px rgba(25,15,8,.5))}
 @media(max-width:620px){#board{border-width:10px;padding:7px;border-radius:11px}.square{font-size:clamp(24px,8vw,45px)}}
 
+/* Staunty chess pieces — keep the underlying square buttons and legal moves intact. */
+.square .staunty-piece{display:block;width:87%;height:87%;object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 2px 2px rgba(25,19,12,.32));position:relative;z-index:1}
+.square .piece-fallback{pointer-events:none;position:relative;z-index:1}
+.square .piece-fallback[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -217,6 +220,8 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
   const statusEl = document.getElementById("status");
   const movesEl = document.getElementById("moves");
   const glyphs = { w:{k:"♔",q:"♕",r:"♖",b:"♗",n:"♘",p:"♙"}, b:{k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"} };
+  // Staunty images are loaded from Lichess; glyphs remain as offline fallbacks.
+  const stauntyBase = "https://lichess1.org/assets/piece/staunty/";
   let selected = null, targets = [], flipped = false;
   function squareNames() {
     const files = "abcdefgh", ranks = "87654321";
@@ -240,8 +245,19 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
       }
       const piece = game.get(name);
       if (piece) {
-        square.textContent = glyphs[piece.color][piece.type];
         square.classList.add(piece.color === "w" ? "piece-white" : "piece-black");
+        const fallback = document.createElement("span");
+        fallback.className = "piece-fallback";
+        fallback.textContent = glyphs[piece.color][piece.type];
+        const img = document.createElement("img");
+        img.className = "staunty-piece";
+        img.alt = (piece.color === "w" ? "Beyaz " : "Siyah ") + ({k:"şah",q:"vezir",r:"kale",b:"fil",n:"at",p:"piyon"})[piece.type];
+        img.draggable = false;
+        img.src = stauntyBase + piece.color + piece.type.toUpperCase() + ".svg";
+        img.onload = () => { fallback.hidden = true; };
+        img.onerror = () => { img.remove(); fallback.hidden = false; };
+        square.appendChild(fallback);
+        square.appendChild(img);
       }
       const visualIndex = squareNames().indexOf(name);
       if (visualIndex % 8 === 0) { const label=document.createElement("span"); label.className="coord rank"; label.textContent=name[1]; square.appendChild(label); }
