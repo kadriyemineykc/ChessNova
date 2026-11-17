@@ -149,6 +149,23 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
 .square .staunty-piece{display:block;width:87%;height:87%;object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 2px 2px rgba(25,19,12,.32));position:relative;z-index:1}
 .square .piece-fallback{pointer-events:none;position:relative;z-index:1}
 .square .piece-fallback[hidden]{display:none}
+
+/* Interactive piece movement academy */
+.practice-wrap{margin-top:22px;background:#f5f0e6;border:1px solid #d7c8a8;border-radius:12px;padding:20px}
+.practice-wrap h3{font-family:Georgia,serif;color:var(--forest);margin:0 0 7px}
+.practice-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.practice-tabs button{border:1px solid #aab69c;background:#fffaf0;border-radius:7px;padding:9px 12px;color:#263c2c;cursor:pointer;font-weight:600}
+.practice-tabs button.active{background:#274936;color:white}
+.practice-layout{display:grid;grid-template-columns:minmax(0,440px) minmax(180px,1fr);gap:20px;align-items:start}
+#practiceBoard{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));aspect-ratio:1;width:100%;border:9px solid #65452e;box-shadow:0 3px 15px #3a2a1b35;border-radius:4px;overflow:hidden}
+.practice-square{border:0;min-width:0;aspect-ratio:1;position:relative;display:grid;place-items:center;padding:0;cursor:pointer}
+.practice-square.light{background:#eed9b2}.practice-square.dark{background:#a87d54}
+.practice-square.selected{box-shadow:inset 0 0 0 4px #e5c64c}.practice-square.target:after{content:"";position:absolute;width:24%;height:24%;border-radius:50%;background:#2d764b99;pointer-events:none}
+.practice-square .staunty-piece{position:absolute;inset:3%;width:94%;height:94%;object-fit:contain;z-index:1}
+.practice-square .piece-fallback{font-size:clamp(19px,4.6vw,43px);line-height:1;z-index:1}
+.practice-info{line-height:1.65;color:#344a39}.practice-info p{margin:7px 0 13px}.practice-info button{background:#274936;color:white;border:0;border-radius:7px;padding:11px 15px;cursor:pointer}
+#practiceFeedback{font-weight:600;min-height:48px}
+@media(max-width:680px){.practice-layout{grid-template-columns:1fr}.practice-wrap{padding:12px}#practiceBoard{max-width:460px;margin:auto}}
 </style>
 </head>
 <body>
@@ -204,6 +221,21 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
 <section class="section" id="dersler-alani">
   <div class="section-heading"><div class="eyebrow">Mini öğrenme kütüphanesi</div><h2>Satranç dersleri</h2><p>Bir konu kartına dokun. Kısa açıklaması burada açılır.</p></div>
   <div class="lesson-grid" id="lessonGrid"></div>
+<div class="practice-wrap" id="tas-hareketleri">
+  <h3>♟ İnteraktif Ders: Taşların Hareketleri</h3>
+  <p>Bir taş seç, yeşil işaretli karelerden birine dokun. Hamleler satranç kurallarına göre kontrol edilir.</p>
+  <div class="practice-tabs" id="practiceTabs" role="group" aria-label="Taş seçimi"></div>
+  <div class="practice-layout">
+    <div id="practiceBoard" role="grid" aria-label="Taş hareketleri uygulama tahtası"></div>
+    <div class="practice-info">
+      <h3 id="practiceTitle">Piyon</h3>
+      <p id="practiceExplanation"></p>
+      <p id="practiceFeedback" aria-live="polite">Taşa dokunarak başla.</p>
+      <button type="button" id="practiceReset">↻ Yeniden dene</button>
+    </div>
+  </div>
+</div>
+
   <article class="lesson-detail" aria-live="polite"><div class="detail-icon" id="detailIcon" aria-hidden="true">♟</div><div><h3 id="detailTitle">Taşların hareketleri</h3><p id="detailText">Her taşın kendine özgü hareketi vardır. Önce taşları tanı, sonra hamlelerini dene.</p></div></article>
 </section>
 <section class="academy-band" id="akademi"><h2>Küçük hamleler, büyük başarılar.</h2><p>Kadriye Chess / Emine Satranç Akademisi, çocukların satranç sevgisini desteklemek ve öğrenme yolculuklarına eşlik etmek amacıyla hazırlanan ücretsiz bir eğitim platformudur.</p></section>
@@ -333,6 +365,53 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
   });
   document.getElementById("detailText").textContent=lessons[0].text;
 
+})();
+</script>
+
+<script>
+(() => {
+  const root=document.getElementById('practiceBoard');
+  if(!root || typeof Chess==='undefined') return;
+  const base='https://lichess1.org/assets/piece/staunty/';
+  const symbols={w:{p:'♙',r:'♖',n:'♘',b:'♗',q:'♕',k:'♔'},b:{k:'♚'}};
+  const lessons=[
+    {name:'Piyon',piece:'p',fen:'7k/8/8/8/8/8/4P3/K7 w - - 0 1',info:'Piyon ileri doğru bir kare ilerler. İlk hamlesinde önü boşsa iki kare gidebilir. Taşları çapraz alır.'},
+    {name:'Kale',piece:'r',fen:'7k/8/8/8/3R4/8/8/K7 w - - 0 1',info:'Kale yatay veya dikey yönde, önü açık olduğu sürece istediği kadar ilerler.'},
+    {name:'Fil',piece:'b',fen:'7k/8/8/8/3B4/8/8/K7 w - - 0 1',info:'Fil çapraz yönde, önü açık olduğu sürece istediği kadar ilerler.'},
+    {name:'At',piece:'n',fen:'7k/8/8/8/3N4/8/8/K7 w - - 0 1',info:'At iki kare bir yönde ve bir kare yana, L şeklinde gider. Diğer taşların üzerinden atlayabilir.'},
+    {name:'Vezir',piece:'q',fen:'7k/8/8/8/3Q4/8/8/K7 w - - 0 1',info:'Vezir yatay, dikey ve çapraz yönde, önü açık olduğu sürece istediği kadar ilerler.'},
+    {name:'Şah',piece:'k',fen:'7k/8/8/8/4K3/8/8/8 w - - 0 1',info:'Şah her yönde yalnızca bir kare ilerler; tehdit altında olan kareye gidemez.'}
+  ];
+  let active=0, selected=null, game=new Chess(lessons[0].fen), completed=false;
+  const tabs=document.getElementById('practiceTabs');
+  const feedback=document.getElementById('practiceFeedback');
+  function change(i){active=i;game=new Chess(lessons[i].fen);selected=null;completed=false;feedback.textContent='Taşa dokunarak başla.';document.getElementById('practiceTitle').textContent=lessons[i].name;document.getElementById('practiceExplanation').textContent=lessons[i].info;render();}
+  lessons.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.textContent=l.name;b.onclick=()=>change(i);tabs.appendChild(b);});
+  function render(){
+    [...tabs.children].forEach((b,i)=>{b.classList.toggle('active',i===active);b.setAttribute('aria-pressed',String(i===active));});
+    root.replaceChildren();
+    const targets=selected&&!completed?game.moves({square:selected,verbose:true}).map(m=>m.to):[];
+    for(const rank of '87654321')for(const file of 'abcdefgh'){
+      const name=file+rank, square=document.createElement('button');square.type='button';square.className='practice-square '+((('abcdefgh'.indexOf(file)+Number(rank))%2===0)?'dark':'light');square.setAttribute('aria-label',name);
+      if(name===selected)square.classList.add('selected');if(targets.includes(name))square.classList.add('target');
+      const piece=game.get(name);
+      if(piece){const fallback=document.createElement('span');fallback.className='piece-fallback';fallback.textContent=symbols[piece.color]?.[piece.type]||'♟';square.appendChild(fallback);
+        const img=document.createElement('img');img.className='staunty-piece';img.alt='';img.draggable=false;img.src=base+piece.color+piece.type.toUpperCase()+'.svg';img.onload=()=>fallback.hidden=true;img.onerror=()=>img.remove();square.appendChild(img);
+      }
+      square.onclick=()=>{
+        if(completed)return;
+        if(selected&&targets.includes(name)){
+          const move=game.move({from:selected,to:name,promotion:'q'});
+          if(move){completed=true;selected=null;feedback.textContent='✓ Doğru! '+lessons[active].name+' taşını kurallara uygun hareket ettirdin. Yeniden dene veya başka bir taş seç.';render();}return;
+        }
+        if(piece&&piece.color==='w'&&piece.type===lessons[active].piece){selected=name;feedback.textContent='Yeşil karelerden birini seç.';render();}
+        else {selected=null;feedback.textContent='Önce çalıştığımız taşı seç.';render();}
+      };
+      root.appendChild(square);
+    }
+  }
+  document.getElementById('practiceReset').onclick=()=>change(active);
+  change(0);
 })();
 </script>
 </body>
