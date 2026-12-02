@@ -172,6 +172,7 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
 #promotionChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
 #promotionChoices[hidden]{display:none} #promotionChoices button{background:#fffaf0;color:#274936;border:1px solid #c5a15b;display:grid;place-items:center;gap:4px} #promotionChoices img{width:48px;height:48px} #promotionChoices span.piece-fallback{font-size:38px} #promotionChoices .piece-fallback[hidden]{display:none}
 #promotionFeedback{min-height:48px;font-weight:650} #promotionBoard .practice-square:disabled{cursor:default}
+#castleBoard{display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));aspect-ratio:1;width:100%;border:9px solid #65452e;border-radius:4px;overflow:hidden} #castleBoard .coord{position:absolute;left:3px;top:3px;font-size:10px;z-index:2} #castleFeedback{min-height:48px;font-weight:650} #castleAnswer{margin:8px 0;display:flex;gap:8px;flex-wrap:wrap} #castleAnswer[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -182,7 +183,7 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
       <span class="brand-name">Kadriye Chess<span class="brand-sub">EMİNE SATRANÇ AKADEMİSİ</span></span>
     </a>
     <nav class="nav-links" aria-label="Ana menü">
-      <a href="#anasayfa">Ana Sayfa</a><a href="#oyna">Satranç Oyna</a><a href="#dersler-alani">Dersler</a><a href="#piyon-terfisi">Piyon Terfisi</a><a href="#akademi">Akademi</a>
+      <a href="#anasayfa">Ana Sayfa</a><a href="#oyna">Satranç Oyna</a><a href="#dersler-alani">Dersler</a><a href="#piyon-terfisi">Piyon Terfisi</a><a href="#rok-kurallari">Rok Kuralları</a><a href="#akademi">Akademi</a>
     </nav>
   </div>
 </header>
@@ -250,6 +251,7 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
 <h3 id="promotionTitle">Piyonun yolculuğu</h3><p id="promotionInstruction"></p><p id="promotionFeedback" role="status" aria-live="polite"></p>
 <div id="promotionChoices" hidden role="group" aria-label="Terfi edilecek taş"></div>
 <button type="button" id="promotionReset">↻ Yeniden dene</button></div></div></div>
+<div class="practice-wrap" id="rok-kurallari"><h3>♔ İnteraktif Ders: Rok Kuralları</h3><p>Rok, şahın kaleye doğru iki kare ilerlediği ve kalenin şahın üzerinden geçerek yanına yerleştiği özel hamledir. Şah ve ilgili kale daha önce hareket etmemiş olmalıdır.</p><div class="practice-tabs" id="castleTabs"></div><div class="practice-layout"><div id="castleBoard" role="group" aria-label="Rok alıştırma tahtası"></div><div class="practice-info"><h3 id="castleTitle"></h3><p id="castleInstruction"></p><div id="castleAnswer" hidden><button type="button" data-answer="yes">Rok yapılabilir</button><button type="button" data-answer="no">Rok yapılamaz</button></div><p id="castleFeedback" aria-live="polite"></p><button type="button" id="castleReset">↻ Yeniden dene</button></div></div></div>
   <article class="lesson-detail" aria-live="polite"><div class="detail-icon" id="detailIcon" aria-hidden="true">♟</div><div><h3 id="detailTitle">Taşların hareketleri</h3><p id="detailText">Her taşın kendine özgü hareketi vardır. Önce taşları tanı, sonra hamlelerini dene.</p></div></article>
 </section>
 <section class="academy-band" id="akademi"><h2>Küçük hamleler, büyük başarılar.</h2><p>Kadriye Chess / Emine Satranç Akademisi, çocukların satranç sevgisini desteklemek ve öğrenme yolculuklarına eşlik etmek amacıyla hazırlanan ücretsiz bir eğitim platformudur.</p></section>
@@ -440,6 +442,29 @@ function reset(c){side=c;stage=0;selected=false;promoted=null;choices.hidden=tru
 function render(){board.replaceChildren();const from=side==='w'?'e7':'e2',to=side==='w'?'e8':'e1';const ranks=side==='w'?'87654321':'12345678',files=side==='w'?'abcdefgh':'hgfedcba';for(const r of ranks)for(const f of files){const sq=f+r,b=document.createElement('button');b.type='button';b.className='practice-square '+((('abcdefgh'.indexOf(f)+Number(r))%2===0)?'dark':'light');let c,t;if(sq==='a4'){c='w';t='k';}if(sq==='h5'){c='b';t='k';}if(sq===(stage===0?from:to)){c=side;t=promoted||'p';}b.setAttribute('aria-label',sq+(t?' '+(c==='w'?'Beyaz ':'Siyah ')+names[t]:''));if(t)piece(b,c,t);if(stage===0&&selected&&sq===from)b.classList.add('selected');if(stage===0&&selected&&sq===to)b.classList.add('target');if(stage>0)b.disabled=true;b.onclick=()=>{if(stage!==0)return;if(sq===from){selected=true;feedback.textContent='Şimdi yeşil işaretli '+to+' karesine dokun.';render();}else if(selected&&sq===to){stage=1;feedback.textContent='Son yataya ulaştın! Piyon hangi taşa dönüşsün?';showChoices();render();choices.querySelector('button').focus();}else{feedback.textContent=selected?'Piyon ileri doğru son yataya gitmeli.':'Önce piyonu seç.';}};board.append(b);}}
 function showChoices(){choices.replaceChildren();choices.hidden=false;for(const t of ['q','r','b','n']){const b=document.createElement('button');b.type='button';piece(b,side,t);const label=document.createElement('span');label.textContent=names[t];b.append(label);b.onclick=()=>{if(stage!==1)return;promoted=t;stage=2;choices.hidden=true;feedback.textContent='✓ Tebrikler! Piyonunu '+names[t].toLocaleLowerCase('tr')+' taşına terfi ettirdin. Dört seçeneğin hepsi kurallara uygundur.';render();document.getElementById('promotionReset').focus();};choices.append(b);}}
 tabs.forEach(b=>b.onclick=()=>reset(b.dataset.side));document.getElementById('promotionReset').onclick=()=>reset(side);reset('w');
+})();
+</script>
+<script>
+(()=>{
+const board=document.getElementById('castleBoard'), tabs=document.getElementById('castleTabs'), feedback=document.getElementById('castleFeedback'), answers=document.getElementById('castleAnswer');
+if(typeof Chess==='undefined'){feedback.textContent='Satranç kütüphanesi yüklenemedi. Sayfayı yenile.';return;}
+const scenarios=[
+['Beyaz kısa rok','4k3/8/8/8/8/8/8/4K2R w K - 0 1','e1','g1','Şahı seç ve g1 karesine götür.'],
+['Beyaz uzun rok','4k3/8/8/8/8/8/8/R3K3 w Q - 0 1','e1','c1','Şahı seç ve c1 karesine götür.'],
+['Siyah kısa rok','4k2r/8/8/8/8/8/8/4K3 b k - 0 1','e8','g8','Şahı seç ve g8 karesine götür.'],
+['Siyah uzun rok','r3k3/8/8/8/8/8/8/4K3 b q - 0 1','e8','c8','Şahı seç ve c8 karesine götür.'],
+['Şah tehdit altında','k3r3/8/8/8/8/8/8/4K2R w K - 0 1','e1','g1','Beyaz kısa rok yapabilir mi?','Şah e1 karesinde tehdit altında.'],
+['Arada taş var','4k3/8/8/8/8/8/8/4KB1R w K - 0 1','e1','g1','Beyaz kısa rok yapabilir mi?','Şah ile kale arasında fil var.'],
+['Geçiş karesi tehdit altında','k4r2/8/8/8/8/8/8/4K2R w K - 0 1','e1','g1','Beyaz kısa rok yapabilir mi?','Siyah kale f1 karesini tehdit ediyor.'],
+['Hedef kare tehdit altında','k5r1/8/8/8/8/8/8/4K2R w K - 0 1','e1','g1','Beyaz kısa rok yapabilir mi?','Siyah kale g1 karesini tehdit ediyor.'],
+['Şah daha önce oynadı','4k3/8/8/8/8/8/8/4K2R w - - 0 1','e1','g1','Şah daha önce hareket edip e1 karesine döndü. Rok yapabilir mi?','Şah hareket ettiği için rok hakkını kaybetti.'],
+['Kale daha önce oynadı','4k3/8/8/8/8/8/8/4K2R w - - 0 1','e1','g1','Kale daha önce hareket edip h1 karesine döndü. Rok yapabilir mi?','İlgili kale hareket ettiği için kısa rok hakkı kaybedildi.']];
+let active=0,game,selected=false,done=false;
+const glyph={w:{k:'♔',r:'♖',b:'♗'},b:{k:'♚',r:'♜',b:'♝'}};
+function legal(){return game.moves({square:scenarios[active][2],verbose:true}).some(m=>m.to===scenarios[active][3]&&/[kq]/.test(m.flags));}
+function reset(i){active=i;game=new Chess(scenarios[i][1]);selected=false;done=false;[...tabs.children].forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',String(i===j));});document.getElementById('castleTitle').textContent=scenarios[i][0];document.getElementById('castleInstruction').textContent=scenarios[i][4];answers.hidden=i<4;feedback.textContent=i<4?'Önce şahı seç.':'Tahtayı incele ve kararını ver.';render();}
+function render(){board.replaceChildren();const a=scenarios[active], black=a[2]==='e8';for(const r of black?'12345678':'87654321')for(const f of black?'hgfedcba':'abcdefgh'){const sq=f+r,b=document.createElement('button');b.type='button';b.className='practice-square '+(('abcdefgh'.indexOf(f)+Number(r))%2===0?'dark':'light');b.setAttribute('aria-label',sq);const p=game.get(sq);if(p){const fallback=document.createElement('span');fallback.className='piece-fallback';fallback.textContent=glyph[p.color][p.type];b.append(fallback);const img=document.createElement('img');img.className='staunty-piece';img.alt='';img.onload=()=>fallback.hidden=true;img.onerror=()=>img.remove();img.src='https://lichess1.org/assets/piece/staunty/'+p.color+p.type.toUpperCase()+'.svg';b.append(img);}if(selected&&!done&&sq===a[2])b.classList.add('selected');if(selected&&!done&&sq===a[3]&&legal())b.classList.add('target');b.onclick=()=>{if(done||active>=4)return;if(sq===a[2]){selected=true;feedback.textContent='Şimdi işaretli kareye dokun.';render();}else if(selected&&sq===a[3]&&legal()){game.move({from:a[2],to:a[3]});done=true;selected=false;feedback.textContent='✓ Tebrikler! Şah ve kale doğru karelere yerleşti.';render();}else feedback.textContent='Rok yapmak için önce şahı, sonra hedef karesini seç.';};board.append(b);}}
+scenarios.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.textContent=a[0];b.onclick=()=>reset(i);tabs.append(b);});answers.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(done)return;const correct=(b.dataset.answer==='yes')===legal();feedback.textContent=(correct?'✓ Doğru! ':'Tekrar düşün. ')+scenarios[active][5];if(correct)done=true;});document.getElementById('castleReset').onclick=()=>reset(active);reset(0);
 })();
 </script>
 </body>
