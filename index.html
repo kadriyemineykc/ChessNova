@@ -166,6 +166,12 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
 .practice-info{line-height:1.65;color:#344a39}.practice-info p{margin:7px 0 13px}.practice-info button{background:#274936;color:white;border:0;border-radius:7px;padding:11px 15px;cursor:pointer}
 #practiceFeedback{font-weight:600;min-height:48px}
 @media(max-width:680px){.practice-layout{grid-template-columns:1fr}.practice-wrap{padding:12px}#practiceBoard{max-width:460px;margin:auto}}
+
+#promotionBoard{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;width:100%;border:9px solid #65452e;border-radius:4px;overflow:hidden;box-shadow:0 3px 15px #3a2a1b35}
+#promotionBoard .coord{position:absolute;left:3px;top:3px;font-size:10px;color:#302719;z-index:2}
+#promotionChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+#promotionChoices[hidden]{display:none} #promotionChoices button{background:#fffaf0;color:#274936;border:1px solid #c5a15b;display:grid;place-items:center;gap:4px} #promotionChoices img{width:48px;height:48px} #promotionChoices span.piece-fallback{font-size:38px} #promotionChoices .piece-fallback[hidden]{display:none}
+#promotionFeedback{min-height:48px;font-weight:650} #promotionBoard .practice-square:disabled{cursor:default}
 </style>
 </head>
 <body>
@@ -176,7 +182,7 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
       <span class="brand-name">Kadriye Chess<span class="brand-sub">EMİNE SATRANÇ AKADEMİSİ</span></span>
     </a>
     <nav class="nav-links" aria-label="Ana menü">
-      <a href="#anasayfa">Ana Sayfa</a><a href="#oyna">Satranç Oyna</a><a href="#dersler">Dersler</a><a href="#akademi">Akademi</a>
+      <a href="#anasayfa">Ana Sayfa</a><a href="#oyna">Satranç Oyna</a><a href="#dersler-alani">Dersler</a><a href="#piyon-terfisi">Piyon Terfisi</a><a href="#akademi">Akademi</a>
     </nav>
   </div>
 </header>
@@ -236,6 +242,14 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
   </div>
 </div>
 
+<div class="practice-wrap" id="piyon-terfisi">
+<h3>♟ İnteraktif Ders: Piyon Terfisi</h3>
+<p>Piyon son yataya ulaştığında aynı renkte bir vezir, kale, fil veya ata dönüşür. Şaha veya piyona dönüşemez.</p>
+<div class="practice-tabs" id="promotionTabs"><button type="button" data-side="w">Beyaz piyon</button><button type="button" data-side="b">Siyah piyon</button></div>
+<div class="practice-layout"><div id="promotionBoard" role="group" aria-label="Piyon terfisi tahtası"></div><div class="practice-info">
+<h3 id="promotionTitle">Piyonun yolculuğu</h3><p id="promotionInstruction"></p><p id="promotionFeedback" role="status" aria-live="polite"></p>
+<div id="promotionChoices" hidden role="group" aria-label="Terfi edilecek taş"></div>
+<button type="button" id="promotionReset">↻ Yeniden dene</button></div></div></div>
   <article class="lesson-detail" aria-live="polite"><div class="detail-icon" id="detailIcon" aria-hidden="true">♟</div><div><h3 id="detailTitle">Taşların hareketleri</h3><p id="detailText">Her taşın kendine özgü hareketi vardır. Önce taşları tanı, sonra hamlelerini dene.</p></div></article>
 </section>
 <section class="academy-band" id="akademi"><h2>Küçük hamleler, büyük başarılar.</h2><p>Kadriye Chess / Emine Satranç Akademisi, çocukların satranç sevgisini desteklemek ve öğrenme yolculuklarına eşlik etmek amacıyla hazırlanan ücretsiz bir eğitim platformudur.</p></section>
@@ -412,6 +426,20 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
   }
   document.getElementById('practiceReset').onclick=()=>change(active);
   change(0);
+})();
+</script>
+<script>
+(() => {
+const board=document.getElementById('promotionBoard'), choices=document.getElementById('promotionChoices'), feedback=document.getElementById('promotionFeedback');
+const tabs=[...document.querySelectorAll('#promotionTabs button')];
+const names={q:'Vezir',r:'Kale',b:'Fil',n:'At',p:'Piyon',k:'Şah'};
+const glyph={w:{q:'♕',r:'♖',b:'♗',n:'♘',p:'♙',k:'♔'},b:{q:'♛',r:'♜',b:'♝',n:'♞',p:'♟',k:'♚'}};
+let side='w',stage=0,selected=false,promoted=null;
+function piece(el,c,t){const fallback=document.createElement('span');fallback.className='piece-fallback';fallback.textContent=glyph[c][t];el.append(fallback);const img=document.createElement('img');img.className='staunty-piece';img.alt='';img.draggable=false;img.onload=()=>fallback.hidden=true;img.onerror=()=>img.remove();img.src='https://lichess1.org/assets/piece/staunty/'+c+t.toUpperCase()+'.svg';el.append(img);}
+function reset(c){side=c;stage=0;selected=false;promoted=null;choices.hidden=true;choices.replaceChildren();tabs.forEach(b=>{b.classList.toggle('active',b.dataset.side===side);b.setAttribute('aria-pressed',String(b.dataset.side===side));});document.getElementById('promotionInstruction').textContent=side==='w'?'Beyaz piyon e7 karesinden e8 karesine ilerler.':'Siyah piyon e2 karesinden e1 karesine ilerler.';feedback.textContent='Önce piyona dokun.';render();}
+function render(){board.replaceChildren();const from=side==='w'?'e7':'e2',to=side==='w'?'e8':'e1';const ranks=side==='w'?'87654321':'12345678',files=side==='w'?'abcdefgh':'hgfedcba';for(const r of ranks)for(const f of files){const sq=f+r,b=document.createElement('button');b.type='button';b.className='practice-square '+((('abcdefgh'.indexOf(f)+Number(r))%2===0)?'dark':'light');let c,t;if(sq==='a4'){c='w';t='k';}if(sq==='h5'){c='b';t='k';}if(sq===(stage===0?from:to)){c=side;t=promoted||'p';}b.setAttribute('aria-label',sq+(t?' '+(c==='w'?'Beyaz ':'Siyah ')+names[t]:''));if(t)piece(b,c,t);if(stage===0&&selected&&sq===from)b.classList.add('selected');if(stage===0&&selected&&sq===to)b.classList.add('target');if(stage>0)b.disabled=true;b.onclick=()=>{if(stage!==0)return;if(sq===from){selected=true;feedback.textContent='Şimdi yeşil işaretli '+to+' karesine dokun.';render();}else if(selected&&sq===to){stage=1;feedback.textContent='Son yataya ulaştın! Piyon hangi taşa dönüşsün?';showChoices();render();choices.querySelector('button').focus();}else{feedback.textContent=selected?'Piyon ileri doğru son yataya gitmeli.':'Önce piyonu seç.';}};board.append(b);}}
+function showChoices(){choices.replaceChildren();choices.hidden=false;for(const t of ['q','r','b','n']){const b=document.createElement('button');b.type='button';piece(b,side,t);const label=document.createElement('span');label.textContent=names[t];b.append(label);b.onclick=()=>{if(stage!==1)return;promoted=t;stage=2;choices.hidden=true;feedback.textContent='✓ Tebrikler! Piyonunu '+names[t].toLocaleLowerCase('tr')+' taşına terfi ettirdin. Dört seçeneğin hepsi kurallara uygundur.';render();document.getElementById('promotionReset').focus();};choices.append(b);}}
+tabs.forEach(b=>b.onclick=()=>reset(b.dataset.side));document.getElementById('promotionReset').onclick=()=>reset(side);reset('w');
 })();
 </script>
 </body>
