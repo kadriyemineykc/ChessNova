@@ -177,7 +177,7 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
 #checkBoard{display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));aspect-ratio:1;width:100%;border:9px solid #65452e;border-radius:4px;overflow:hidden} #checkBoard .danger{background:#bd5550} #checkBoard .coord{position:absolute;left:3px;top:2px;font-size:10px;z-index:2} #checkFeedback{min-height:48px;font-weight:650}
 
 /* All lesson boards use the original main board appearance. */
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard){
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard){
   width:100%;max-width:560px;aspect-ratio:1;
   display:grid;grid-template-columns:repeat(8,minmax(0,1fr));
   grid-template-rows:repeat(8,minmax(0,1fr));
@@ -186,8 +186,8 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
   background:repeating-linear-gradient(4deg,rgba(255,220,160,.07) 0 2px,rgba(55,27,10,.08) 2px 5px),linear-gradient(135deg,#bd8951,#704322 42%,#a87340 72%,#56331d);
   box-shadow:inset 0 0 0 2px #e0bd7e,inset 0 0 0 5px #3c2517,0 4px 0 #3b2518,0 13px 25px rgba(22,35,25,.28);
 }
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard){outline:1px solid rgba(255,235,190,.45);outline-offset:-15px}
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard){
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard){outline:1px solid rgba(255,235,190,.45);outline-offset:-15px}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard){
   --frame-dark:#29180f; --frame-mid:#754727; --frame-light:#c99a60;
   position:relative; isolation:isolate;
   width:min(100%,560px); aspect-ratio:1;
@@ -201,19 +201,26 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
   box-shadow:inset 0 0 0 2px #e7c58d,inset 0 0 0 5px #3c2416,
     0 3px 0 #2a190f,0 7px 0 #8b5b32,0 15px 28px rgba(25,25,16,.32);
 }
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard){border-width:10px;padding:7px;border-radius:11px}
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard){margin:0 auto;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));}
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard) .practice-square{width:100%;height:100%;min-height:0;overflow:hidden;border-radius:0;}
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard) .practice-square.light{background:linear-gradient(145deg,#f8ebd2 0%,#ecd5ae 48%,#dfbd8b 100%);}
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard) .practice-square.dark{background:linear-gradient(145deg,#c18b55 0%,#a36d3e 48%,#80502c 100%);}
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard) .practice-square .staunty-piece{inset:6.5%;width:87%;height:87%;filter:drop-shadow(0 2px 2px rgba(25,19,12,.32));pointer-events:none;}
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard) .practice-square .piece-fallback[hidden]{display:none;}
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard) .practice-square .edge-coord{position:absolute;font:700 clamp(8px,1.4vw,12px)/1 system-ui,sans-serif;z-index:2;pointer-events:none;opacity:.8;}
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard) .edge-rank{left:4px;top:4px;}
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard) .edge-file{right:4px;bottom:3px;}
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard) .light .edge-coord{color:#684322;} :is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard) .dark .edge-coord{color:#f1d5a8;}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard){border-width:10px;padding:7px;border-radius:11px}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard){margin:0 auto;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard) .practice-square{width:100%;height:100%;min-height:0;overflow:hidden;border-radius:0;}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard) .practice-square.light{background:linear-gradient(145deg,#f8ebd2 0%,#ecd5ae 48%,#dfbd8b 100%);}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard) .practice-square.dark{background:linear-gradient(145deg,#c18b55 0%,#a36d3e 48%,#80502c 100%);}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard) .practice-square .staunty-piece{inset:6.5%;width:87%;height:87%;filter:drop-shadow(0 2px 2px rgba(25,19,12,.32));pointer-events:none;}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard) .practice-square .piece-fallback[hidden]{display:none;}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard) .practice-square .edge-coord{position:absolute;font:700 clamp(8px,1.4vw,12px)/1 system-ui,sans-serif;z-index:2;pointer-events:none;opacity:.8;}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard) .edge-rank{left:4px;top:4px;}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard) .edge-file{right:4px;bottom:3px;}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard) .light .edge-coord{color:#684322;} :is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard) .dark .edge-coord{color:#f1d5a8;}
 #checkBoard .practice-square.danger{background:#bd5550;}
-@media(max-width:620px){:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard){border-width:10px;padding:7px;border-radius:11px;}}
+@media(max-width:620px){:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard){border-width:10px;padding:7px;border-radius:11px;}}
+#mateBoard{display:grid;aspect-ratio:1;width:100%;overflow:hidden} #mateAnswers[hidden]{display:none} #mateFeedback{min-height:48px;font-weight:650} #mateBoard .mate-danger{box-shadow:inset 0 0 0 4px #b83e36}
+
+/* Hide all visible board coordinates; retain accessible square names. */
+:is(#board,#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard) :is(.coord,.edge-coord,.ep-coord){display:none!important;}
+
+.piece-fallback{font-family:"Segoe UI Symbol","DejaVu Sans",serif; font-variant-emoji:text;}
+.practice-square .piece-fallback{font-size:clamp(24px,5.8vw,56px);}
 </style>
 </head>
 <body>
@@ -224,7 +231,7 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
       <span class="brand-name">Kadriye Chess<span class="brand-sub">EMİNE SATRANÇ AKADEMİSİ</span></span>
     </a>
     <nav class="nav-links" aria-label="Ana menü">
-      <a href="#anasayfa">Ana Sayfa</a><a href="#oyna">Satranç Oyna</a><a href="#dersler-alani">Dersler</a><a href="#piyon-terfisi">Piyon Terfisi</a><a href="#rok-kurallari">Rok Kuralları</a><a href="#gecerken-tas-alma">Geçerken Taş Alma</a><a href="#sahtan-kurtulma">Şah ve Savunma</a><a href="#akademi">Akademi</a>
+      <a href="#anasayfa">Ana Sayfa</a><a href="#oyna">Satranç Oyna</a><a href="#dersler-alani">Dersler</a><a href="#piyon-terfisi">Piyon Terfisi</a><a href="#rok-kurallari">Rok Kuralları</a><a href="#gecerken-tas-alma">Geçerken Taş Alma</a><a href="#sahtan-kurtulma">Şah ve Savunma</a><a href="#mat-pat">Şah Mat ve Pat</a><a href="#akademi">Akademi</a>
     </nav>
   </div>
 </header>
@@ -295,10 +302,20 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
 <div class="practice-wrap" id="rok-kurallari"><h3>♔ İnteraktif Ders: Rok Kuralları</h3><p>Rok, şahın kaleye doğru iki kare ilerlediği ve kalenin şahın üzerinden geçerek yanına yerleştiği özel hamledir. Şah ve ilgili kale daha önce hareket etmemiş olmalıdır.</p><div class="practice-tabs" id="castleTabs"></div><div class="practice-layout"><div id="castleBoard" role="group" aria-label="Rok alıştırma tahtası"></div><div class="practice-info"><h3 id="castleTitle"></h3><p id="castleInstruction"></p><div id="castleAnswer" hidden><button type="button" data-answer="yes">Rok yapılabilir</button><button type="button" data-answer="no">Rok yapılamaz</button></div><p id="castleFeedback" aria-live="polite"></p><button type="button" id="castleReset">↻ Yeniden dene</button></div></div></div>
 <div class="practice-wrap" id="gecerken-tas-alma"><h3>♟ İnteraktif Ders: Geçerken Taş Alma</h3><p>Rakip piyon başlangıç karesinden iki kare ilerleyip piyonunun yanına gelirse, onu sanki bir kare ilerlemiş gibi çapraz alabilirsin. Bu hakkı yalnızca hemen sonraki hamlede kullanabilirsin.</p><div class="practice-tabs" id="epTabs"></div><div class="practice-layout"><div id="epBoard" role="group" aria-label="Geçerken taş alma tahtası"></div><div class="practice-info"><h3 id="epTitle"></h3><p id="epInstruction"></p><p>Altın renkli çerçeveler rakip piyonun son ilerleyişini gösterir.</p><div id="epAnswer" hidden><button type="button" data-yes="1">Alabilir</button><button type="button" data-yes="0">Alamaz</button></div><p id="epFeedback" aria-live="polite"></p><button type="button" id="epReset">↻ Yeniden dene</button></div></div></div>
 <div class="practice-wrap" id="sahtan-kurtulma"><h3>♔ İnteraktif Ders: Şah Çekme ve Şahtan Kurtulma</h3><p>Rakip taş şahını tehdit ediyorsa şah çekilmiştir. Şahını güvenli kareye götürerek, tehdit eden taşı alarak veya uygun olduğunda araya taş kapatarak tehdidi gidermelisin. Atın şah çekmesine karşı araya taş kapatılamaz.</p><div class="practice-tabs" id="checkTabs"></div><div class="practice-layout"><div id="checkBoard" role="group" aria-label="Şahtan kurtulma tahtası"></div><div class="practice-info"><h3 id="checkTitle"></h3><p id="checkInstruction"></p><p id="checkFeedback" aria-live="polite"></p><button type="button" id="checkReset">↻ Yeniden dene</button></div></div></div>
+<div class="practice-wrap" id="mat-pat"><h3>♔ İnteraktif Ders: Şah Mat ve Pat</h3><p>Şah tehdit altındaysa ve hiçbir yasal hamle yoksa şah mattır. Şah tehdit altında değilse ve hiçbir yasal hamle yoksa pattır; oyun berabere biter.</p><div class="practice-tabs" id="mateTabs"></div><div class="practice-layout"><div id="mateBoard" role="group" aria-label="Mat ve pat tahtası"></div><div class="practice-info"><h3 id="mateTitle"></h3><p id="mateInstruction"></p><div id="mateAnswers" class="practice-tabs" hidden><button type="button" data-answer="mat">Şah mat</button><button type="button" data-answer="pat">Pat</button></div><p id="mateFeedback" aria-live="polite"></p><button type="button" id="mateReset">↻ Yeniden dene</button></div></div></div>
   <article class="lesson-detail" aria-live="polite"><div class="detail-icon" id="detailIcon" aria-hidden="true">♟</div><div><h3 id="detailTitle">Taşların hareketleri</h3><p id="detailText">Her taşın kendine özgü hareketi vardır. Önce taşları tanı, sonra hamlelerini dene.</p></div></article>
 </section>
 <section class="academy-band" id="akademi"><h2>Küçük hamleler, büyük başarılar.</h2><p>Kadriye Chess / Emine Satranç Akademisi, çocukların satranç sevgisini desteklemek ve öğrenme yolculuklarına eşlik etmek amacıyla hazırlanan ücretsiz bir eğitim platformudur.</p></section>
 <footer>© Kadriye Chess · Emine Satranç Akademisi · Öğren, oyna, geliş.</footer>
+<script>
+function retryStaunty(img, fallback) {
+ const file=img.src.split('/').pop();
+ const alternatives=['https://lichess1.org/assets/piece/staunty/','https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/staunty/'];
+ const attempt=Number(img.dataset.retry||0);
+ if(attempt<alternatives.length){img.dataset.retry=String(attempt+1);img.src=alternatives[attempt]+file;}
+ else {img.remove();fallback.hidden=false;}
+}
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <script>
 (() => {
@@ -312,7 +329,7 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
   const movesEl = document.getElementById("moves");
   const glyphs = { w:{k:"♔",q:"♕",r:"♖",b:"♗",n:"♘",p:"♙"}, b:{k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"} };
   // Staunty images are loaded from Lichess; glyphs remain as offline fallbacks.
-  const stauntyBase = "https://lichess1.org/assets/piece/staunty/";
+  const stauntyBase = "https://raw.githubusercontent.com/lichess-org/lila/master/public/piece/staunty/";
   let selected = null, targets = [], flipped = false;
   function squareNames() {
     const files = "abcdefgh", ranks = "87654321";
@@ -346,7 +363,7 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
         img.draggable = false;
         img.src = stauntyBase + piece.color + piece.type.toUpperCase() + ".svg";
         img.onload = () => { fallback.hidden = true; };
-        img.onerror = () => { img.remove(); fallback.hidden = false; };
+        img.onerror = () => retryStaunty(img, fallback);
         square.appendChild(fallback);
         square.appendChild(img);
       }
@@ -431,7 +448,7 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
 (() => {
   const root=document.getElementById('practiceBoard');
   if(!root || typeof Chess==='undefined') return;
-  const base='https://lichess1.org/assets/piece/staunty/';
+  const base='https://raw.githubusercontent.com/lichess-org/lila/master/public/piece/staunty/';
   const symbols={w:{p:'♙',r:'♖',n:'♘',b:'♗',q:'♕',k:'♔'},b:{k:'♚'}};
   const lessons=[
     {name:'Piyon',piece:'p',fen:'7k/8/8/8/8/8/4P3/K7 w - - 0 1',info:'Piyon ileri doğru bir kare ilerler. İlk hamlesinde önü boşsa iki kare gidebilir. Taşları çapraz alır.'},
@@ -455,7 +472,7 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
       if(name===selected)square.classList.add('selected');if(targets.includes(name))square.classList.add('target');
       const piece=game.get(name);
       if(piece){const fallback=document.createElement('span');fallback.className='piece-fallback';fallback.textContent=symbols[piece.color]?.[piece.type]||'♟';square.appendChild(fallback);
-        const img=document.createElement('img');img.className='staunty-piece';img.alt='';img.draggable=false;img.src=base+piece.color+piece.type.toUpperCase()+'.svg';img.onload=()=>fallback.hidden=true;img.onerror=()=>img.remove();square.appendChild(img);
+        const img=document.createElement('img');img.className='staunty-piece';img.alt='';img.draggable=false;img.src=base+piece.color+piece.type.toUpperCase()+'.svg';img.onload=()=>fallback.hidden=true;img.onerror=()=>retryStaunty(img,fallback);square.appendChild(img);
       }
       square.onclick=()=>{
         if(completed)return;
@@ -480,7 +497,7 @@ const tabs=[...document.querySelectorAll('#promotionTabs button')];
 const names={q:'Vezir',r:'Kale',b:'Fil',n:'At',p:'Piyon',k:'Şah'};
 const glyph={w:{q:'♕',r:'♖',b:'♗',n:'♘',p:'♙',k:'♔'},b:{q:'♛',r:'♜',b:'♝',n:'♞',p:'♟',k:'♚'}};
 let side='w',stage=0,selected=false,promoted=null;
-function piece(el,c,t){const fallback=document.createElement('span');fallback.className='piece-fallback';fallback.textContent=glyph[c][t];el.append(fallback);const img=document.createElement('img');img.className='staunty-piece';img.alt='';img.draggable=false;img.onload=()=>fallback.hidden=true;img.onerror=()=>img.remove();img.src='https://lichess1.org/assets/piece/staunty/'+c+t.toUpperCase()+'.svg';el.append(img);}
+function piece(el,c,t){const fallback=document.createElement('span');fallback.className='piece-fallback';fallback.textContent=glyph[c][t];el.append(fallback);const img=document.createElement('img');img.className='staunty-piece';img.alt='';img.draggable=false;img.onload=()=>fallback.hidden=true;img.onerror=()=>retryStaunty(img,fallback);img.src='https://raw.githubusercontent.com/lichess-org/lila/master/public/piece/staunty/'+c+t.toUpperCase()+'.svg';el.append(img);}
 function reset(c){side=c;stage=0;selected=false;promoted=null;choices.hidden=true;choices.replaceChildren();tabs.forEach(b=>{b.classList.toggle('active',b.dataset.side===side);b.setAttribute('aria-pressed',String(b.dataset.side===side));});document.getElementById('promotionInstruction').textContent=side==='w'?'Beyaz piyon e7 karesinden e8 karesine ilerler.':'Siyah piyon e2 karesinden e1 karesine ilerler.';feedback.textContent='Önce piyona dokun.';render();}
 function render(){board.replaceChildren();const from=side==='w'?'e7':'e2',to=side==='w'?'e8':'e1';const ranks=side==='w'?'87654321':'12345678',files=side==='w'?'abcdefgh':'hgfedcba';for(const r of ranks)for(const f of files){const sq=f+r,b=document.createElement('button');b.type='button';b.className='practice-square '+((('abcdefgh'.indexOf(f)+Number(r))%2===1)?'dark':'light');let c,t;if(sq==='a4'){c='w';t='k';}if(sq==='h5'){c='b';t='k';}if(sq===(stage===0?from:to)){c=side;t=promoted||'p';}b.setAttribute('aria-label',sq+(t?' '+(c==='w'?'Beyaz ':'Siyah ')+names[t]:''));if(t)piece(b,c,t);if(stage===0&&selected&&sq===from)b.classList.add('selected');if(stage===0&&selected&&sq===to)b.classList.add('target');if(stage>0)b.disabled=true;b.onclick=()=>{if(stage!==0)return;if(sq===from){selected=true;feedback.textContent='Şimdi yeşil işaretli '+to+' karesine dokun.';render();}else if(selected&&sq===to){stage=1;feedback.textContent='Son yataya ulaştın! Piyon hangi taşa dönüşsün?';showChoices();render();choices.querySelector('button').focus();}else{feedback.textContent=selected?'Piyon ileri doğru son yataya gitmeli.':'Önce piyonu seç.';}};board.append(b);}}
 function showChoices(){choices.replaceChildren();choices.hidden=false;for(const t of ['q','r','b','n']){const b=document.createElement('button');b.type='button';piece(b,side,t);const label=document.createElement('span');label.textContent=names[t];b.append(label);b.onclick=()=>{if(stage!==1)return;promoted=t;stage=2;choices.hidden=true;feedback.textContent='✓ Tebrikler! Piyonunu '+names[t].toLocaleLowerCase('tr')+' taşına terfi ettirdin. Dört seçeneğin hepsi kurallara uygundur.';render();document.getElementById('promotionReset').focus();};choices.append(b);}}
@@ -506,7 +523,7 @@ let active=0,game,selected=false,done=false;
 const glyph={w:{k:'♔',r:'♖',b:'♗'},b:{k:'♚',r:'♜',b:'♝'}};
 function legal(){return game.moves({square:scenarios[active][2],verbose:true}).some(m=>m.to===scenarios[active][3]&&/[kq]/.test(m.flags));}
 function reset(i){active=i;game=new Chess(scenarios[i][1]);selected=false;done=false;[...tabs.children].forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',String(i===j));});document.getElementById('castleTitle').textContent=scenarios[i][0];document.getElementById('castleInstruction').textContent=scenarios[i][4];answers.hidden=i<4;feedback.textContent=i<4?'Önce şahı seç.':'Tahtayı incele ve kararını ver.';render();}
-function render(){board.replaceChildren();const a=scenarios[active], black=a[2]==='e8';for(const r of black?'12345678':'87654321')for(const f of black?'hgfedcba':'abcdefgh'){const sq=f+r,b=document.createElement('button');b.type='button';b.className='practice-square '+(('abcdefgh'.indexOf(f)+Number(r))%2===1?'dark':'light');b.setAttribute('aria-label',sq);const p=game.get(sq);if(p){const fallback=document.createElement('span');fallback.className='piece-fallback';fallback.textContent=glyph[p.color][p.type];b.append(fallback);const img=document.createElement('img');img.className='staunty-piece';img.alt='';img.onload=()=>fallback.hidden=true;img.onerror=()=>img.remove();img.src='https://lichess1.org/assets/piece/staunty/'+p.color+p.type.toUpperCase()+'.svg';b.append(img);}if(selected&&!done&&sq===a[2])b.classList.add('selected');if(selected&&!done&&sq===a[3]&&legal())b.classList.add('target');b.onclick=()=>{if(done||active>=4)return;if(sq===a[2]){selected=true;feedback.textContent='Şimdi işaretli kareye dokun.';render();}else if(selected&&sq===a[3]&&legal()){game.move({from:a[2],to:a[3]});done=true;selected=false;feedback.textContent='✓ Tebrikler! Şah ve kale doğru karelere yerleşti.';render();}else feedback.textContent='Rok yapmak için önce şahı, sonra hedef karesini seç.';};board.append(b);}}
+function render(){board.replaceChildren();const a=scenarios[active], black=a[2]==='e8';for(const r of black?'12345678':'87654321')for(const f of black?'hgfedcba':'abcdefgh'){const sq=f+r,b=document.createElement('button');b.type='button';b.className='practice-square '+(('abcdefgh'.indexOf(f)+Number(r))%2===1?'dark':'light');b.setAttribute('aria-label',sq);const p=game.get(sq);if(p){const fallback=document.createElement('span');fallback.className='piece-fallback';fallback.textContent=glyph[p.color][p.type];b.append(fallback);const img=document.createElement('img');img.className='staunty-piece';img.alt='';img.onload=()=>fallback.hidden=true;img.onerror=()=>retryStaunty(img,fallback);img.src='https://raw.githubusercontent.com/lichess-org/lila/master/public/piece/staunty/'+p.color+p.type.toUpperCase()+'.svg';b.append(img);}if(selected&&!done&&sq===a[2])b.classList.add('selected');if(selected&&!done&&sq===a[3]&&legal())b.classList.add('target');b.onclick=()=>{if(done||active>=4)return;if(sq===a[2]){selected=true;feedback.textContent='Şimdi işaretli kareye dokun.';render();}else if(selected&&sq===a[3]&&legal()){game.move({from:a[2],to:a[3]});done=true;selected=false;feedback.textContent='✓ Tebrikler! Şah ve kale doğru karelere yerleşti.';render();}else feedback.textContent='Rok yapmak için önce şahı, sonra hedef karesini seç.';};board.append(b);}}
 scenarios.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.textContent=a[0];b.onclick=()=>reset(i);tabs.append(b);});answers.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(done)return;const correct=(b.dataset.answer==='yes')===legal();feedback.textContent=(correct?'✓ Doğru! ':'Tekrar düşün. ')+scenarios[active][5];if(correct)done=true;});document.getElementById('castleReset').onclick=()=>reset(active);reset(0);
 })();
 </script>
@@ -525,7 +542,7 @@ let active=0,game,selected=false,done=false;
 const glyph={w:{k:'♔',p:'♙'},b:{k:'♚',p:'♟'}};
 function legal(){const a=cases[active];return game.moves({square:a[4],verbose:true}).some(m=>m.to===a[5]&&m.flags.includes('e'));}
 function reset(i){active=i;const a=cases[i];game=new Chess(a[1]);game.move({from:a[2],to:a[3]});if(i===5){game.move({from:'e1',to:'f1'});game.move({from:'e8',to:'f8'});}selected=false;done=false;answers.hidden=i<4;[...tabs.children].forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',String(i===j));});document.getElementById('epTitle').textContent=a[0];document.getElementById('epInstruction').textContent=a[2]+' → '+a[3]+(i===5?' ardından şahlar oynadı.': ' son piyon hamlesi.')+(i<4?' Piyonunu seç ve geçerken taşı al.':' Geçerken taş alınabilir mi?');feedback.textContent='Tahtayı incele.';render();}
-function render(){board.replaceChildren();const a=cases[active],black=active===2||active===3;for(const r of black?'12345678':'87654321')for(const f of black?'hgfedcba':'abcdefgh'){const sq=f+r,b=document.createElement('button');b.type='button';b.className='practice-square '+(('abcdefgh'.indexOf(f)+Number(r))%2===1?'dark':'light');b.setAttribute('aria-label',sq);if(!done&&(sq===a[2]||sq===a[3]))b.classList.add('ep-last');const p=game.get(sq);if(p){const fallback=document.createElement('span');fallback.className='piece-fallback';fallback.textContent=glyph[p.color][p.type];b.append(fallback);const img=document.createElement('img');img.className='staunty-piece';img.alt='';img.onload=()=>fallback.hidden=true;img.onerror=()=>img.remove();img.src='https://lichess1.org/assets/piece/staunty/'+p.color+p.type.toUpperCase()+'.svg';b.append(img);}if(selected&&sq===a[4])b.classList.add('selected');if(selected&&sq===a[5]&&legal())b.classList.add('target');b.onclick=()=>{if(done||active>=4)return;if(sq===a[4]){selected=true;feedback.textContent='Şimdi çaprazdaki boş kareyi seç.';render();}else if(selected&&sq===a[5]&&legal()){game.move({from:a[4],to:a[5]});done=true;selected=false;feedback.textContent='🎉 Tebrikler! Doğru hamle! Rakip piyon tahtadan kaldırıldı.';render();}else feedback.textContent='Tekrar dene. Rakip piyonun bulunduğu kareye değil, üzerinden geçtiği kareye gitmelisin.';};board.append(b);}}
+function render(){board.replaceChildren();const a=cases[active],black=active===2||active===3;for(const r of black?'12345678':'87654321')for(const f of black?'hgfedcba':'abcdefgh'){const sq=f+r,b=document.createElement('button');b.type='button';b.className='practice-square '+(('abcdefgh'.indexOf(f)+Number(r))%2===1?'dark':'light');b.setAttribute('aria-label',sq);if(!done&&(sq===a[2]||sq===a[3]))b.classList.add('ep-last');const p=game.get(sq);if(p){const fallback=document.createElement('span');fallback.className='piece-fallback';fallback.textContent=glyph[p.color][p.type];b.append(fallback);const img=document.createElement('img');img.className='staunty-piece';img.alt='';img.onload=()=>fallback.hidden=true;img.onerror=()=>retryStaunty(img,fallback);img.src='https://raw.githubusercontent.com/lichess-org/lila/master/public/piece/staunty/'+p.color+p.type.toUpperCase()+'.svg';b.append(img);}if(selected&&sq===a[4])b.classList.add('selected');if(selected&&sq===a[5]&&legal())b.classList.add('target');b.onclick=()=>{if(done||active>=4)return;if(sq===a[4]){selected=true;feedback.textContent='Şimdi çaprazdaki boş kareyi seç.';render();}else if(selected&&sq===a[5]&&legal()){game.move({from:a[4],to:a[5]});done=true;selected=false;feedback.textContent='🎉 Tebrikler! Doğru hamle! Rakip piyon tahtadan kaldırıldı.';render();}else feedback.textContent='Tekrar dene. Rakip piyonun bulunduğu kareye değil, üzerinden geçtiği kareye gitmelisin.';};board.append(b);}}
 cases.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.textContent=a[0];b.onclick=()=>reset(i);tabs.append(b);});answers.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(done)return;const correct=(b.dataset.yes==='1')===legal();feedback.textContent=(correct?'✓ Tebrikler! ':'Tekrar düşün. ')+cases[active][6];if(correct)done=true;});document.getElementById('epReset').onclick=()=>reset(active);reset(0);
 })();
 </script>
@@ -548,12 +565,29 @@ const instructions=['Şahını tehdit edilmeyen bir kareye götür.','Şah çeke
 let active=0,game,selected=null,done=false;
 function matches(m,a){return a[3]===0?m.piece==='k'&&!m.captured:a[3]===1?m.to===a[2]&&!!m.captured:m.piece!=='k'&&!m.captured;}
 function reset(i){active=i;game=new Chess(cases[i][1]);selected=null;done=false;[...tabs.children].forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',String(i===j));});$('checkTitle').textContent=cases[i][0];$('checkInstruction').textContent=instructions[cases[i][3]];feedback.textContent='Şah tehdit altında! Doğru taşı seç.';render();}
-function render(){board.replaceChildren();for(const r of '87654321')for(const f of 'abcdefgh'){const sq=f+r,b=document.createElement('button'),p=game.get(sq);b.type='button';b.className='practice-square '+(('abcdefgh'.indexOf(f)+Number(r))%2===1?'dark':'light');b.setAttribute('aria-label',sq+(p?' '+glyph[p.color][p.type]:''));if(!done&&p&&p.color==='w'&&p.type==='k')b.classList.add('danger');if(selected===sq)b.classList.add('selected');const c=document.createElement('span');c.className='coord';c.textContent=sq;b.append(c);if(p){const fallback=document.createElement('span');fallback.className='piece-fallback';fallback.textContent=glyph[p.color][p.type];b.append(fallback);const img=document.createElement('img');img.className='staunty-piece';img.alt='';img.onload=()=>fallback.hidden=true;img.onerror=()=>img.remove();img.src='https://lichess1.org/assets/piece/staunty/'+p.color+p.type.toUpperCase()+'.svg';b.append(img);}b.onclick=()=>{if(done)return;if(p&&p.color==='w'){selected=sq;feedback.textContent='Şimdi hedef kareyi seç.';render();return;}if(!selected){feedback.textContent='Önce beyaz bir taş seç.';return;}const m=game.moves({square:selected,verbose:true}).find(m=>m.to===sq);if(!m){feedback.textContent='Bu hamle şah tehdidini güvenli biçimde gidermez. Tekrar dene.';return;}if(!matches(m,cases[active])){feedback.textContent='Bu hamle yasal, ancak bu derste istenen yöntemi dene: '+instructions[cases[active][3]];return;}game.move({from:selected,to:sq});done=true;selected=null;feedback.textContent='🎉 Tebrikler! Şahını tehditten kurtardın!';render();};board.append(b);}}
+function render(){board.replaceChildren();for(const r of '87654321')for(const f of 'abcdefgh'){const sq=f+r,b=document.createElement('button'),p=game.get(sq);b.type='button';b.className='practice-square '+(('abcdefgh'.indexOf(f)+Number(r))%2===1?'dark':'light');b.setAttribute('aria-label',sq+(p?' '+glyph[p.color][p.type]:''));if(!done&&p&&p.color==='w'&&p.type==='k')b.classList.add('danger');if(selected===sq)b.classList.add('selected');const c=document.createElement('span');c.className='coord';c.textContent=sq;b.append(c);if(p){const fallback=document.createElement('span');fallback.className='piece-fallback';fallback.textContent=glyph[p.color][p.type];b.append(fallback);const img=document.createElement('img');img.className='staunty-piece';img.alt='';img.onload=()=>fallback.hidden=true;img.onerror=()=>retryStaunty(img,fallback);img.src='https://raw.githubusercontent.com/lichess-org/lila/master/public/piece/staunty/'+p.color+p.type.toUpperCase()+'.svg';b.append(img);}b.onclick=()=>{if(done)return;if(p&&p.color==='w'){selected=sq;feedback.textContent='Şimdi hedef kareyi seç.';render();return;}if(!selected){feedback.textContent='Önce beyaz bir taş seç.';return;}const m=game.moves({square:selected,verbose:true}).find(m=>m.to===sq);if(!m){feedback.textContent='Bu hamle şah tehdidini güvenli biçimde gidermez. Tekrar dene.';return;}if(!matches(m,cases[active])){feedback.textContent='Bu hamle yasal, ancak bu derste istenen yöntemi dene: '+instructions[cases[active][3]];return;}game.move({from:selected,to:sq});done=true;selected=null;feedback.textContent='🎉 Tebrikler! Şahını tehditten kurtardın!';render();};board.append(b);}}
 cases.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.textContent=a[0];b.onclick=()=>reset(i);tabs.append(b);});$('checkReset').onclick=()=>reset(active);reset(0);
 })();
 </script>
 <script>
-(()=>{for(const id of ['practiceBoard','promotionBoard','castleBoard','epBoard','checkBoard']){const board=document.getElementById(id);function update(){const squares=[...board.children];if(squares.length!==64)return;squares.forEach((sq,i)=>{const name=sq.getAttribute('aria-label').slice(0,2);for(const [kind,value,show] of [['rank',name[1],i%8===0],['file',name[0],i>=56]]){if(show&&!sq.querySelector('.edge-'+kind)){const label=document.createElement('span');label.className='edge-coord edge-'+kind;label.textContent=value;label.setAttribute('aria-hidden','true');sq.append(label);}}});}new MutationObserver(update).observe(board,{childList:true});update();}})();
+(()=>{const $=id=>document.getElementById(id),board=$('mateBoard'),tabs=$('mateTabs'),feedback=$('mateFeedback'),answers=$('mateAnswers');
+if(typeof Chess==='undefined'){feedback.textContent='Satranç kütüphanesi yüklenemedi.';return;}
+const cases=[
+['Durum 1','7k/6Q1/5K2/8/8/8/8/8 b - - 0 1',null],
+['Durum 2','7k/5Q2/6K1/8/8/8/8/8 b - - 0 1',null],
+['Durum 3','k7/2K5/1Q6/8/8/8/8/8 b - - 0 1',null],
+['Kale ile mat','7k/8/6K1/8/8/8/R7/8 w - - 0 1','r'],
+['Vezir ile mat','7k/8/5KQ1/8/8/8/8/8 w - - 0 1','q'],
+['At ile mat','6rk/6pp/8/4N3/8/8/8/K7 w - - 0 1','n']];
+const glyph={w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'},b:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}};
+let active=0,game,selected=null,done=false;
+function reset(i){active=i;game=new Chess(cases[i][1]);selected=null;done=false;answers.hidden=!!cases[i][2];[...tabs.children].forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',String(i===j));});$('mateTitle').textContent=cases[i][0];$('mateInstruction').textContent=cases[i][2]?'Beyaz oynar. Belirtilen taşla bir hamlede mat yap.':'Siyah oynar. Şah mat mı, pat mı?';feedback.textContent='Tahtayı incele.';render();}
+function render(){board.replaceChildren();for(const r of '87654321')for(const f of 'abcdefgh'){const sq=f+r,p=game.get(sq),b=document.createElement('button');b.type='button';b.className='practice-square '+(('abcdefgh'.indexOf(f)+Number(r))%2===1?'dark':'light');b.setAttribute('aria-label',sq);if(selected===sq)b.classList.add('selected');if(done&&game.in_checkmate()&&p&&p.color===game.turn()&&p.type==='k')b.classList.add('mate-danger');if(p){const fallback=document.createElement('span');fallback.className='piece-fallback';fallback.textContent=glyph[p.color][p.type];b.append(fallback);const img=document.createElement('img');img.className='staunty-piece';img.alt='';img.draggable=false;img.onload=()=>fallback.hidden=true;img.onerror=()=>retryStaunty(img,fallback);img.src='https://raw.githubusercontent.com/lichess-org/lila/master/public/piece/staunty/'+p.color+p.type.toUpperCase()+'.svg';b.append(img);}b.onclick=()=>{if(done||!cases[active][2])return;if(p&&p.color==='w'){if(p.type!==cases[active][2]){feedback.textContent='Bu derste belirtilen taşı seç.';return;}selected=sq;feedback.textContent='Hedef kareyi seç.';render();return;}if(!selected){feedback.textContent='Önce beyaz taşı seç.';return;}const m=game.moves({square:selected,verbose:true}).find(m=>m.to===sq);if(!m){feedback.textContent='Bu hamle kurallara uygun değil.';return;}game.move({from:selected,to:sq});if(!game.in_checkmate()){game.undo();feedback.textContent='Bu hamle mat değil. Rakibin kaçışlarını ve savunmalarını kontrol et.';return;}done=true;selected=null;feedback.textContent='🎉 Tebrikler! Bir hamlede şah mat yaptın!';render();};board.append(b);}}
+cases.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.textContent=a[0];b.onclick=()=>reset(i);tabs.append(b);});answers.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(done)return;const mat=game.in_checkmate(),pat=game.in_stalemate();if((b.dataset.answer==='mat'&&mat)||(b.dataset.answer==='pat'&&pat)){done=true;feedback.textContent=mat?'✓ Doğru! Şah tehdit altında ve yasal hamle yok.':'✓ Doğru! Şah tehdit altında değil ve yasal hamle yok. Oyun berabere.';render();}else feedback.textContent='Tekrar düşün: Şah tehdit altında mı?';});$('mateReset').onclick=()=>reset(active);reset(0);
+})();
+</script>
+<script>
+(()=>{for(const id of ['practiceBoard','promotionBoard','castleBoard','epBoard','checkBoard','mateBoard']){const board=document.getElementById(id);function update(){const squares=[...board.children];if(squares.length!==64)return;squares.forEach((sq,i)=>{const name=sq.getAttribute('aria-label').slice(0,2);for(const [kind,value,show] of [['rank',name[1],i%8===0],['file',name[0],i>=56]]){if(show&&!sq.querySelector('.edge-'+kind)){const label=document.createElement('span');label.className='edge-coord edge-'+kind;label.textContent=value;label.setAttribute('aria-hidden','true');sq.append(label);}}});}new MutationObserver(update).observe(board,{childList:true});update();}})();
 </script>
 </body>
 </html>
