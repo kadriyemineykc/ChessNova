@@ -177,7 +177,7 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
 #checkBoard{display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));aspect-ratio:1;width:100%;border:9px solid #65452e;border-radius:4px;overflow:hidden} #checkBoard .danger{background:#bd5550} #checkBoard .coord{position:absolute;left:3px;top:2px;font-size:10px;z-index:2} #checkFeedback{min-height:48px;font-weight:650}
 
 /* All lesson boards use the original main board appearance. */
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard){
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard,#pinBoard){
   width:100%;max-width:560px;aspect-ratio:1;
   display:grid;grid-template-columns:repeat(8,minmax(0,1fr));
   grid-template-rows:repeat(8,minmax(0,1fr));
@@ -186,8 +186,8 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
   background:repeating-linear-gradient(4deg,rgba(255,220,160,.07) 0 2px,rgba(55,27,10,.08) 2px 5px),linear-gradient(135deg,#bd8951,#704322 42%,#a87340 72%,#56331d);
   box-shadow:inset 0 0 0 2px #e0bd7e,inset 0 0 0 5px #3c2517,0 4px 0 #3b2518,0 13px 25px rgba(22,35,25,.28);
 }
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard){outline:1px solid rgba(255,235,190,.45);outline-offset:-15px}
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard){
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard,#pinBoard){outline:1px solid rgba(255,235,190,.45);outline-offset:-15px}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard,#pinBoard){
   --frame-dark:#29180f; --frame-mid:#754727; --frame-light:#c99a60;
   position:relative; isolation:isolate;
   width:min(100%,560px); aspect-ratio:1;
@@ -201,23 +201,23 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
   box-shadow:inset 0 0 0 2px #e7c58d,inset 0 0 0 5px #3c2416,
     0 3px 0 #2a190f,0 7px 0 #8b5b32,0 15px 28px rgba(25,25,16,.32);
 }
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard){border-width:10px;padding:7px;border-radius:11px}
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard){margin:0 auto;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));}
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard) .practice-square{width:100%;height:100%;min-height:0;overflow:hidden;border-radius:0;}
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard) .practice-square.light{background:linear-gradient(145deg,#f8ebd2 0%,#ecd5ae 48%,#dfbd8b 100%);}
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard) .practice-square.dark{background:linear-gradient(145deg,#c18b55 0%,#a36d3e 48%,#80502c 100%);}
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard) .practice-square .staunty-piece{inset:6.5%;width:87%;height:87%;filter:drop-shadow(0 2px 2px rgba(25,19,12,.32));pointer-events:none;}
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard) .practice-square .piece-fallback[hidden]{display:none;}
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard) .practice-square .edge-coord{position:absolute;font:700 clamp(8px,1.4vw,12px)/1 system-ui,sans-serif;z-index:2;pointer-events:none;opacity:.8;}
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard) .edge-rank{left:4px;top:4px;}
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard) .edge-file{right:4px;bottom:3px;}
-:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard) .light .edge-coord{color:#684322;} :is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard) .dark .edge-coord{color:#f1d5a8;}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard,#pinBoard){border-width:10px;padding:7px;border-radius:11px}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard,#pinBoard){margin:0 auto;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard,#pinBoard) .practice-square{width:100%;height:100%;min-height:0;overflow:hidden;border-radius:0;}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard,#pinBoard) .practice-square.light{background:linear-gradient(145deg,#f8ebd2 0%,#ecd5ae 48%,#dfbd8b 100%);}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard,#pinBoard) .practice-square.dark{background:linear-gradient(145deg,#c18b55 0%,#a36d3e 48%,#80502c 100%);}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard,#pinBoard) .practice-square .staunty-piece{inset:6.5%;width:87%;height:87%;filter:drop-shadow(0 2px 2px rgba(25,19,12,.32));pointer-events:none;}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard,#pinBoard) .practice-square .piece-fallback[hidden]{display:none;}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard,#pinBoard) .practice-square .edge-coord{position:absolute;font:700 clamp(8px,1.4vw,12px)/1 system-ui,sans-serif;z-index:2;pointer-events:none;opacity:.8;}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard,#pinBoard) .edge-rank{left:4px;top:4px;}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard,#pinBoard) .edge-file{right:4px;bottom:3px;}
+:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard,#pinBoard) .light .edge-coord{color:#684322;} :is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard,#pinBoard) .dark .edge-coord{color:#f1d5a8;}
 #checkBoard .practice-square.danger{background:#bd5550;}
-@media(max-width:620px){:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard){border-width:10px;padding:7px;border-radius:11px;}}
+@media(max-width:620px){:is(#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard,#pinBoard){border-width:10px;padding:7px;border-radius:11px;}}
 #mateBoard{display:grid;aspect-ratio:1;width:100%;overflow:hidden} #mateAnswers[hidden]{display:none} #mateFeedback{min-height:48px;font-weight:650} #mateBoard .mate-danger{box-shadow:inset 0 0 0 4px #b83e36}
 
 /* Hide all visible board coordinates; retain accessible square names. */
-:is(#board,#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard) :is(.coord,.edge-coord,.ep-coord){display:none!important;}
+:is(#board,#practiceBoard,#promotionBoard,#castleBoard,#epBoard,#checkBoard,#mateBoard,#forkBoard,#pinBoard) :is(.coord,.edge-coord,.ep-coord){display:none!important;}
 
 .piece-fallback{font-family:"Segoe UI Symbol","DejaVu Sans",serif; font-variant-emoji:text;}
 .practice-square .piece-fallback{font-size:clamp(24px,5.8vw,56px);}
@@ -231,7 +231,7 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
       <span class="brand-name">Kadriye Chess<span class="brand-sub">EMİNE SATRANÇ AKADEMİSİ</span></span>
     </a>
     <nav class="nav-links" aria-label="Ana menü">
-      <a href="#anasayfa">Ana Sayfa</a><a href="#oyna">Satranç Oyna</a><a href="#dersler-alani">Dersler</a><a href="#piyon-terfisi">Piyon Terfisi</a><a href="#rok-kurallari">Rok Kuralları</a><a href="#gecerken-tas-alma">Geçerken Taş Alma</a><a href="#sahtan-kurtulma">Şah ve Savunma</a><a href="#mat-pat">Şah Mat ve Pat</a><a href="#at-catali">At Çatalı</a><a href="#akademi">Akademi</a>
+      <a href="#anasayfa">Ana Sayfa</a><a href="#oyna">Satranç Oyna</a><a href="#dersler-alani">Dersler</a><a href="#piyon-terfisi">Piyon Terfisi</a><a href="#rok-kurallari">Rok Kuralları</a><a href="#gecerken-tas-alma">Geçerken Taş Alma</a><a href="#sahtan-kurtulma">Şah ve Savunma</a><a href="#mat-pat">Şah Mat ve Pat</a><a href="#at-catali">At Çatalı</a><a href="#acmaz">Açmaz</a><a href="#akademi">Akademi</a>
     </nav>
   </div>
 </header>
@@ -304,6 +304,7 @@ footer{background:#102b21;color:#d9e1d8;text-align:center;padding:22px 14px;font
 <div class="practice-wrap" id="sahtan-kurtulma"><h3>♔ İnteraktif Ders: Şah Çekme ve Şahtan Kurtulma</h3><p>Rakip taş şahını tehdit ediyorsa şah çekilmiştir. Şahını güvenli kareye götürerek, tehdit eden taşı alarak veya uygun olduğunda araya taş kapatarak tehdidi gidermelisin. Atın şah çekmesine karşı araya taş kapatılamaz.</p><div class="practice-tabs" id="checkTabs"></div><div class="practice-layout"><div id="checkBoard" role="group" aria-label="Şahtan kurtulma tahtası"></div><div class="practice-info"><h3 id="checkTitle"></h3><p id="checkInstruction"></p><p id="checkFeedback" aria-live="polite"></p><button type="button" id="checkReset">↻ Yeniden dene</button></div></div></div>
 <div class="practice-wrap" id="mat-pat"><h3>♔ İnteraktif Ders: Şah Mat ve Pat</h3><p>Şah tehdit altındaysa ve hiçbir yasal hamle yoksa şah mattır. Şah tehdit altında değilse ve hiçbir yasal hamle yoksa pattır; oyun berabere biter.</p><div class="practice-tabs" id="mateTabs"></div><div class="practice-layout"><div id="mateBoard" role="group" aria-label="Mat ve pat tahtası"></div><div class="practice-info"><h3 id="mateTitle"></h3><p id="mateInstruction"></p><div id="mateAnswers" class="practice-tabs" hidden><button type="button" data-answer="mat">Şah mat</button><button type="button" data-answer="pat">Pat</button></div><p id="mateFeedback" aria-live="polite"></p><button type="button" id="mateReset">↻ Yeniden dene</button></div></div></div>
 <div class="practice-wrap" id="at-catali"><h3>♘ İnteraktif Ders: At Çatalı</h3><p>At çatalı, atın tek hamlede iki veya daha fazla rakip taşı tehdit etmesidir. Şah ve vezire aynı anda saldırmak güçlü bir çatal örneğidir.</p><div class="practice-tabs" id="forkTabs"></div><div class="practice-layout"><div id="forkBoard" role="group" aria-label="At çatalı tahtası"></div><div class="practice-info"><h3 id="forkTitle"></h3><p id="forkInstruction"></p><p id="forkFeedback" aria-live="polite"></p><div class="controls"><button type="button" id="forkHint">İpucu</button><button type="button" id="forkReset">↻ Yeniden dene</button><button type="button" id="forkNext">Sonraki soru</button></div><p id="forkScore"></p></div></div></div>
+<div class="practice-wrap" id="acmaz"><h3>♗ İnteraktif Ders: Açmaz</h3><p>Açmaz, bir taşın arkasındaki şahı veya değerli taşı korumak zorunda kalmasıdır. Mutlak açmazda şahı tehdit altında bırakacak hamle yasaktır. Göreceli açmazda taş hareket edebilir ancak arkasındaki değerli taş tehlikeye girer.</p><div class="practice-tabs" id="pinTabs"></div><div class="practice-layout"><div id="pinBoard" role="group" aria-label="Açmaz tahtası"></div><div class="practice-info"><h3 id="pinTitle"></h3><p id="pinInstruction"></p><p id="pinFeedback" aria-live="polite"></p><p id="pinScore"></p><div class="controls"><button id="pinHint">İpucu</button><button id="pinReset">Yeniden dene</button><button id="pinNext">Sonraki soru</button></div></div></div></div>
   <article class="lesson-detail" aria-live="polite"><div class="detail-icon" id="detailIcon" aria-hidden="true">♟</div><div><h3 id="detailTitle">Taşların hareketleri</h3><p id="detailText">Her taşın kendine özgü hareketi vardır. Önce taşları tanı, sonra hamlelerini dene.</p></div></article>
 </section>
 <section class="academy-band" id="akademi"><h2>Küçük hamleler, büyük başarılar.</h2><p>Kadriye Chess / Emine Satranç Akademisi, çocukların satranç sevgisini desteklemek ve öğrenme yolculuklarına eşlik etmek amacıyla hazırlanan ücretsiz bir eğitim platformudur.</p></section>
@@ -607,6 +608,21 @@ function hits(sq){return cases[active][4].every(t=>{const x=Math.abs(sq.charCode
 function reset(i){active=i;game=new Chess(cases[i][1]);selected=done=hint=false;attacked=[];[...tabs.children].forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',String(i===j));});$('forkTitle').textContent=cases[i][0];$('forkInstruction').textContent='Beyaz oynar. At ile '+cases[i][0].toLocaleLowerCase('tr')+' taşlarını aynı anda tehdit et.';feedback.textContent='Beyaz atı seç ve çatal hamlesini bul.';render();}
 function render(){board.replaceChildren();const a=cases[active];for(const r of '87654321')for(const f of 'abcdefgh'){const sq=f+r,p=game.get(sq),b=document.createElement('button');b.type='button';b.className='practice-square '+(('abcdefgh'.indexOf(f)+Number(r))%2===1?'dark':'light');b.setAttribute('aria-label',sq+(p?' '+glyph[p.color][p.type]:''));if(selected&&sq===a[2])b.classList.add('selected');if(hint&&!done&&game.moves({square:a[2],verbose:true}).some(m=>m.to===sq&&hits(sq)))b.classList.add('target');if(attacked.includes(sq))b.style.boxShadow='inset 0 0 0 4px #b83e36';if(p){const fallback=document.createElement('span');fallback.className='piece-fallback';fallback.textContent=glyph[p.color][p.type];b.append(fallback);const img=document.createElement('img');img.className='staunty-piece';img.alt='';img.draggable=false;img.onload=()=>fallback.hidden=true;img.onerror=()=>retryStaunty(img,fallback);img.src='https://raw.githubusercontent.com/lichess-org/lila/master/public/piece/staunty/'+p.color+p.type.toUpperCase()+'.svg';b.append(img);}b.onclick=()=>{if(done)return;if(sq===a[2]){selected=true;feedback.textContent='Atın gideceği kareyi seç.';render();return;}if(!selected){feedback.textContent='Önce beyaz atı seç.';return;}const m=game.moves({square:a[2],verbose:true}).find(m=>m.to===sq);if(!m){feedback.textContent='At L şeklinde hareket eder. Tekrar dene.';return;}if(!hits(sq)||a[4].includes(sq)){feedback.textContent='Bu hamle iki hedefi birden tehdit etmiyor. Tekrar dene!';return;}game.move({from:a[2],to:sq});done=true;selected=false;attacked=a[4];solved.add(active);feedback.textContent='🎉 Harika! At çatalını buldun. Kırmızı çerçeveler tehdit edilen taşları gösteriyor.';render();};board.append(b);}$('forkScore').textContent='Tamamlanan: '+solved.size+' / '+cases.length;}
 cases.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.textContent=a[0];b.onclick=()=>reset(i);tabs.append(b);});$('forkReset').onclick=()=>reset(active);$('forkNext').onclick=()=>reset((active+1)%cases.length);$('forkHint').onclick=()=>{if(!done){hint=true;selected=true;feedback.textContent='Yeşil işaretli kareye dikkat et.';render();}};reset(0);
+})();
+</script>
+<script>
+(()=>{const $=id=>document.getElementById(id),board=$('pinBoard'),tabs=$('pinTabs'),feedback=$('pinFeedback');
+if(typeof Chess==='undefined'){feedback.textContent='Satranç kütüphanesi yüklenemedi.';return;}
+const cases=[
+['Fil ile mutlak açmaz','4k3/3n4/8/8/8/8/4B3/K7 w - - 0 1','e2','g4',['d7','e8']],
+['Kale ile mutlak açmaz','4k3/4n3/8/8/8/8/3R4/K7 w - - 0 1','d2','e2',['e7','e8']],
+['Vezir ile göreceli açmaz','7k/4q3/4n3/8/8/8/3Q4/K7 w - - 0 1','d2','e2',['e6','e7']]];
+const glyph={w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'},b:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}};
+let active=0,game,selected=false,done=false,hint=false,attacked=[];const solved=new Set();
+function hits(sq){const a=cases[active], [t,u]=a[4], xy=v=>[v.charCodeAt(0)-97,Number(v[1])];const [x,y]=xy(sq),[tx,ty]=xy(t),[ux,uy]=xy(u),dx=ux-tx,dy=uy-ty; if((tx-x)*dy!==(ty-y)*dx||(tx-x)*dx+(ty-y)*dy<=0)return false;const piece=game.get(a[2]);if(piece.type==='b'&&Math.abs(tx-x)!==Math.abs(ty-y))return false;if(piece.type==='r'&&tx!==x&&ty!==y)return false;for(let i=x+Math.sign(dx),k=y+Math.sign(dy);i!==tx||k!==ty;i+=Math.sign(dx),k+=Math.sign(dy)){const v=String.fromCharCode(97+i)+k;if(v!==a[2]&&game.get(v))return false;}return true;}
+function reset(i){active=i;game=new Chess(cases[i][1]);selected=done=hint=false;attacked=[];[...tabs.children].forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',String(i===j));});$('pinTitle').textContent=cases[i][0];$('pinInstruction').textContent='Beyaz oynar. Siyah atı arkasındaki '+(i===2?'vezire':'şaha')+' açmaza al.';feedback.textContent='Beyaz saldıran taşı seç ve açmaz hamlesini bul.';render();}
+function render(){board.replaceChildren();const a=cases[active];for(const r of '87654321')for(const f of 'abcdefgh'){const sq=f+r,p=game.get(sq),b=document.createElement('button');b.type='button';b.className='practice-square '+(('abcdefgh'.indexOf(f)+Number(r))%2===1?'dark':'light');b.setAttribute('aria-label',sq+(p?' '+glyph[p.color][p.type]:''));if(selected&&sq===a[2])b.classList.add('selected');if(hint&&!done&&game.moves({square:a[2],verbose:true}).some(m=>m.to===sq&&hits(sq)))b.classList.add('target');if(attacked.includes(sq))b.style.boxShadow='inset 0 0 0 4px #b83e36';if(p){const fallback=document.createElement('span');fallback.className='piece-fallback';fallback.textContent=glyph[p.color][p.type];b.append(fallback);const img=document.createElement('img');img.className='staunty-piece';img.alt='';img.draggable=false;img.onload=()=>fallback.hidden=true;img.onerror=()=>retryStaunty(img,fallback);img.src='https://raw.githubusercontent.com/lichess-org/lila/master/public/piece/staunty/'+p.color+p.type.toUpperCase()+'.svg';b.append(img);}b.onclick=()=>{if(done)return;if(sq===a[2]){selected=true;feedback.textContent='Taşın gideceği kareyi seç.';render();return;}if(!selected){feedback.textContent='Önce beyaz saldıran taşı seç.';return;}const m=game.moves({square:a[2],verbose:true}).find(m=>m.to===sq);if(!m){feedback.textContent='Bu hamle kurallara uygun değil. Tekrar dene.';return;}if(!hits(sq)||a[4].includes(sq)){feedback.textContent='Bu hamle açmaz oluşturmuyor. Tekrar dene!';return;}game.move({from:a[2],to:sq});done=true;selected=false;attacked=a[4];solved.add(active);feedback.textContent=(active===2?'🎉 Doğru! At hareket ederse vezir tehlikeye girer.':'🎉 Doğru! At şahını tehdit altında bırakacak şekilde hareket edemez.');render();};board.append(b);}$('pinScore').textContent='Tamamlanan: '+solved.size+' / '+cases.length;}
+cases.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.textContent=a[0];b.onclick=()=>reset(i);tabs.append(b);});$('pinReset').onclick=()=>reset(active);$('pinNext').onclick=()=>reset((active+1)%cases.length);$('pinHint').onclick=()=>{if(!done){hint=true;selected=true;feedback.textContent='Yeşil işaretli kareye dikkat et.';render();}};reset(0);
 })();
 </script>
 </body>
